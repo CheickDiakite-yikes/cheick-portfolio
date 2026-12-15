@@ -1,19 +1,10 @@
 import fs from "fs";
 import path from "path";
 
-export type ProjectDocLink = {
-  label: string;
-  url: string;
-};
-
 export type ProjectDocDetail = {
   title: string;
   overview: string;
   techStack: string[];
-  links: ProjectDocLink[];
-  liveUrl: string | null;
-  githubUrl: string | null;
-  videoUrl: string | null;
   readme: string;
 };
 
@@ -39,26 +30,12 @@ function parseProjectSection(section: string): ProjectDocDetail {
     .map((item) => item.trim())
     .filter(Boolean);
 
-  const links = Array.from(section.matchAll(/^- \[([^\]]+)\]\(([^)]+)\)/gm)).map((match) => ({
-    label: match[1].trim(),
-    url: match[2].trim(),
-  }));
-
-  const liveUrl = links.find((link) => /live site/i.test(link.label))?.url || null;
-  const githubUrl = links.find((link) => /github/i.test(link.label))?.url || null;
-  const videoUrl =
-    links.find((link) => /video/i.test(link.label) || /youtube\.com|youtu\.be/i.test(link.url))?.url || null;
-
   const readme = section.match(/###\s+Readme\s*([\s\S]*)$/i)?.[1]?.trim() || "";
 
   return {
     title,
     overview,
     techStack,
-    links,
-    liveUrl,
-    githubUrl,
-    videoUrl,
     readme,
   };
 }

@@ -1,5 +1,6 @@
 import express, { type Request, Response, NextFunction } from "express";
 import session from "express-session";
+import { randomBytes } from "crypto";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
@@ -32,10 +33,16 @@ app.use(express.urlencoded({ extended: false }));
 
 app.set("trust proxy", 1);
 
+if (process.env.NODE_ENV === "production" && !process.env.SESSION_SECRET) {
+  console.warn("SESSION_SECRET is not set; admin sessions will use a per-boot random secret.");
+}
+
 app.use(
   session({
     name: "portfolio.sid",
-    secret: process.env.SESSION_SECRET || "portfolio-dev-session-secret",
+    secret:
+      process.env.SESSION_SECRET ||
+      (process.env.NODE_ENV === "production" ? randomBytes(32).toString("hex") : "portfolio-dev-session-secret"),
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -61,22 +68,10 @@ export function log(message: string, source = "express") {
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;
-  let capturedJsonResponse: Record<string, any> | undefined = undefined;
-
-  const originalResJson = res.json;
-  res.json = function (bodyJson, ...args) {
-    capturedJsonResponse = bodyJson;
-    return originalResJson.apply(res, [bodyJson, ...args]);
-  };
-
   res.on("finish", () => {
     const duration = Date.now() - start;
     if (path.startsWith("/api")) {
-      let logLine = `${req.method} ${path} ${res.statusCode} in ${duration}ms`;
-      if (capturedJsonResponse) {
-        logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
-      }
-
+      const logLine = `${req.method} ${path} ${res.statusCode} in ${duration}ms`;
       log(logLine);
     }
   });
@@ -120,7 +115,7 @@ app.use((req, res, next) => {
     {
       port,
       host: "0.0.0.0",
-      reusePort: true,
+      reusePort: process.platform === "linux",
     },
     () => {
       log(`serving on port ${port}`);

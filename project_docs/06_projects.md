@@ -1,18 +1,15 @@
 # Projects Portfolio
 
-## 1. Soulnests
-**Overview:** The world's most comprehensive mental health & wellness platform with AI journaling, voice companions, habit intelligence, guided meditations with AI-composed music, fitness planning, and 12 brain training games. 140,000+ lines of production code.
+Reviewed destinations and demo IDs live in `shared/projectLinks.ts`.
 
-**Links:**
-- [Live Site](https://soulnests.com/)
+## 1. Soulnests
+**Overview:** Soulnests is a meditation and journaling app I built with real-time voice conversations, guided reflection and personalized music. Google DeepMind featured it on its Gemini Audio page.
 
 **Tech Stack:** GPT-5.1, Gemini 2.5, Lyria, Gemini Live API, TypeScript, React 18, PostgreSQL, Drizzle ORM, Express.js, FFmpeg
 
 ### Readme
 # Soulnests
-## The World's Most Comprehensive Mental Health & Wellness Platform
-
-An all-in-one sanctuary for emotional growth and self-discovery, combining cutting-edge AI with evidence-based wellness practices.
+## Journaling, voice and meditation
 
 ### CORE MODULES
 
@@ -57,10 +54,6 @@ An all-in-one sanctuary for emotional growth and self-discovery, combining cutti
 ## 2. ZeeMe (My AI Companion)
 **Overview:** Multimodal AI companion application with unified text + live voice memory, image-aware chat, personalization, and themeable mobile-first UI.
 
-**Links:**
-- [Live Site](https://zeeme.io)
-- [GitHub](https://github.com/CheickDiakite-yikes/my-ai-companion)
-
 **Tech Stack:** Gemini 3 Flash, Gemini 2.5 Flash Native Audio, React 19, TypeScript, Vite, Express.js, PostgreSQL, Drizzle ORM, Replit Object Storage
 
 ### Readme
@@ -87,10 +80,6 @@ A production-oriented AI companion that combines text chat, low-latency live voi
 ## 3. Sparkie (Insparkie)
 **Overview:** AI product planning workspace that turns raw startup ideas into structured outputs including market research, technical strategy, PRD, UI/UX direction, and implementation prompts.
 
-**Links:**
-- [Live Site](https://insparkie.replit.app)
-- [GitHub](https://github.com/CheickDiakite-yikes/sparkie)
-
 **Tech Stack:** Gemini 2.5 Flash, Gemini 3 Pro Image, React 19, TypeScript, Vite, Express.js, PostgreSQL, Replit Object Storage, Tailwind CSS
 
 ### Readme
@@ -115,10 +104,6 @@ An authenticated multi-user workspace for founders and operators to transform ro
 
 ## 4. LessonCraft
 **Overview:** AI-powered K-12 lesson planning platform for teachers—generates differentiated, standards-aligned lesson plans from single periods to full semesters with worksheets, presentation slides, vocabulary lists, and visual lesson calendars using Gemini AI and Imagen 3.0.
-
-**Links:**
-- [Live Site](https://Lessies.replit.app)
-- [GitHub](https://github.com/CheickDiakite-yikes/AI-Lessons-k12)
 
 **Tech Stack:** Gemini 2.5 Flash, Imagen 3.0, Next.js 15, TypeScript, PostgreSQL, Drizzle ORM, NextAuth.js, Tailwind CSS
 
@@ -182,10 +167,6 @@ A production-grade lesson planning web application for teachers, powered by Goog
 ## 5. Simili (AI Life Simulator)
 **Overview:** Hyper-realistic AI life simulation game where players experience thousands of possible life paths shaped by environment, luck, and choice.
 
-**Links:**
-- [Live Site](https://simili-ai.replit.app)
-- [GitHub](https://github.com/CheickDiakite-yikes/ai-life-simulator)
-
 **Tech Stack:** Gemini API, React 19, TypeScript, Vite, Express 5, PostgreSQL, Drizzle ORM, Replit Object Storage, Tailwind CSS
 
 ### Readme
@@ -210,10 +191,6 @@ A narrative + systems simulation game that generates believable, emotionally gro
 
 ## 6. Kumayiri
 **Overview:** AI-powered comic creation platform with character consistency, Story Bible system, and Veo3 video animations. Winner among 831 global submissions at Google DeepMind Hackathon.
-
-**Links:**
-- [Live Site](https://Kumayiri.com)
-- [Video Demo](https://www.youtube.com/embed/KI4JJ4GJ9rA)
 
 **Tech Stack:** Gemini 2.0 Flash, Veo3, Gemini Vision, TypeScript, React, Express.js, PostgreSQL, Drizzle ORM, GCS
 
@@ -257,19 +234,15 @@ Create stunning comic books with AI-powered visual generation, intelligent chara
 ---
 
 ## 7. DiDi
-**Overview:** The world's first open-source autonomous PE firm—AI agents for deal sourcing, deep diligence, LBO modeling, and IC memos. Cuts first-draft time by 70-90%.
-
-**Links:**
-- [Live Site](https://didimemo.com)
-- [Video Demo](https://www.youtube.com/embed/Ht1gH2q34j8)
+**Overview:** At DiDi, my Techstars-backed company, I built AI software with private equity teams to turn deal documents into investment memos. It cut the time to a first draft by 70–90%.
 
 **Tech Stack:** Gemini 3 Pro, Multi-Agent Swarm, React 19, TypeScript, Recharts, SheetJS, @google/genai, Tailwind CSS
 
 ### Readme
 # DiDi
-## The World's First Open-Source Autonomous Private Equity Firm
+## Example build for an investment team
 
-A State-of-the-Art (SOTA) agentic system that automates the end-to-end investment lifecycle using a swarm of specialized AI agents.
+The public code and demo illustrate one team’s workflow. The demo shows a custom tool we built for that team. DiDi’s flagship product is separate.
 
 ### THE NEURAL AGENT SWARM
 Start by typing: *"Find me 3 profitable healthcare services companies in Texas."*
@@ -314,9 +287,6 @@ Start by typing: *"Find me 3 profitable healthcare services companies in Texas."
 ## 8. EchoLingo
 **Overview:** AI-powered language learning platform for ELL students—empowers teachers with AI assignment generation, smart grading, and personalized parrot-guided feedback.
 
-**Links:**
-- [Live Site](https://AI-ELL.replit.app)
-
 **Tech Stack:** GPT-4, DALL-E 3, React 18, TypeScript, PostgreSQL, Drizzle ORM, Express.js, Passport.js
 
 ### Readme
@@ -351,9 +321,6 @@ A comprehensive educational platform designed specifically for English Language 
 
 ## 9. Mosaic
 **Overview:** AI-powered photo editor built with React 19 and Gemini 2.5—features precise localized retouching, creative style filters, image mixing, smart cropping, and background removal using natural language.
-
-**Links:**
-- [Live Site](https://mosaic-CheickDiakite.replit.app)
 
 **Tech Stack:** Gemini 2.5 Flash, React 19, TypeScript, HTML5 Canvas, Tailwind CSS, @google/genai, react-image-crop
 
@@ -394,10 +361,6 @@ Retouch, apply creative filters, mix images, and make professional adjustments u
 
 ## 10. AuroraTravel
 **Overview:** Intelligent travel orchestration platform that transforms dreams into actonable, time-sequenced itineraries. Features interactive Google Maps, Travel Buddy profiles, and 3D globe visualization.
-
-**Links:**
-- [Live Site](https://tripper-CheickDiakite.replit.app)
-- [Video Demo](https://www.youtube.com/embed/CnKO0PZFvTg)
 
 **Tech Stack:** Gemini 2.5 Flash, Google Maps API, TypeScript, IndexedDB, cobe, HTML5/CSS3
 
@@ -440,10 +403,6 @@ Transforms open-ended travel dreams into actionable, visually immersive itinerar
 ## 11. TeaClass
 **Overview:** Intelligent lesson planning platform for K-12 ELL educators—generates standards-aligned unit plans, differentiated worksheets, presentations, and visual vocabulary with Gemini 2.5.
 
-**Links:**
-- [Live Site](https://ai-lesson-planner-cheickdiakite.replit.app/)
-- [Video Demo](https://www.youtube.com/embed/IjkxUR5oXcw)
-
 **Tech Stack:** Gemini 2.5 Flash, React 19, Express.js, PostgreSQL, Drizzle ORM, Passport.js, Tailwind CSS
 
 ### Readme
@@ -483,9 +442,6 @@ An intelligent platform designed specifically for English Language Learner (ELL)
 
 ## 12. LucentHire
 **Overview:** AI-powered resume analysis platform using GPT-4o and LlamaParse—bulk upload 50+ resumes, intelligent job matching, candidate ranking, and detailed scoring insights.
-
-**Links:**
-- [Live Site](https://ai-recruitment-pro-CheickDiakite.replit.app)
 
 **Tech Stack:** GPT-4o, LlamaParse, React 18, TypeScript, PostgreSQL, Drizzle ORM, Express.js, Multer
 
@@ -530,9 +486,6 @@ An intelligent hiring platform that leverages AI to automatically analyze resume
 ## 13. Narra
 **Overview:** Multimodal AI storytelling platform—weaves custom illustrated books with consistent characters, artwork, and audio narration using Gemini 3 Pro.
 
-**Links:**
-- [Video Demo](https://www.youtube.com/embed/bEccsugZudo)
-
 **Tech Stack:** Gemini 3 Pro, Gemini TTS, React 19, IndexedDB, 3D Effects, TypeScript, Tailwind CSS
 
 ### Readme
@@ -568,10 +521,6 @@ A multimodal storytelling platform that weaves custom illustrated books page-by-
 
 ## 14. Predi AI
 **Overview:** AI-native marketing OS—autonomous CMO using Gemini 3 Pro and Veo 3.1 to generate on-brand strategy, copy, high-fidelity images, and cinematic video.
-
-**Links:**
-- [Live Site](https://predi-ai-52558666644.us-west1.run.app)
-- [Video Demo](https://www.youtube.com/embed/dJ6rIHUmX_w)
 
 **Tech Stack:** Gemini 3 Pro, Veo 3.1, Gemini Vision, React 19, TypeScript, Tailwind CSS, @google/genai
 
@@ -614,11 +563,6 @@ An autonomous CMO that fuses Liquid Glassmorphic Neo-Brutalism aesthetics with G
 ## 15. Apex Capital AI
 **Overview:** Sovereign Intelligence Terminal—AI-native Bloomberg alternative. Autonomous financial OS for reconstructing institutional-grade models, detecting forensic anomalies, and formulating investment theses.
 
-**Links:**
-- [Live Site](https://ai-terminal-52558666644.us-west1.run.app)
-- [GitHub](https://github.com/CheickDiakite-yikes/apexcapital)
-- [Video Demo](https://www.youtube.com/embed/TJ6R_p8qYlw)
-
 **Tech Stack:** Gemini 3 Pro, Gemini 2.5 Flash, Multi-Agent AI, React 19, Tailwind CSS, Google Search Grounding
 
 ### Readme
@@ -660,9 +604,6 @@ Operates via a coordinated swarm of specialized sub-agents:
 
 ## 16. ADIOS
 **Overview:** Agentic Director's Intelligent Output Studio—automates the entire video commercial pipeline with AI Director scripts, visual continuity engines, and Veo 3.1 video generation.
-
-**Links:**
-- [Video Demo](https://www.youtube.com/embed/KG2T4grYHoo)
 
 **Tech Stack:** Gemini 2.5 Pro, Veo 3.1, Imagen 4.0, React 19, TypeScript, IndexedDB, Tailwind CSS
 
@@ -733,10 +674,6 @@ Automated platform that transforms keywords into complete short-form videos with
 ## 18. PokePals
 **Overview:** Identify your friends as collectible monster trading cards! AI analyzes photos to generate unique stats, types, moves, and rarities based on the environment.
 
-**Links:**
-- [Live Site](https://pokepals-cheickdiakite.replit.app/)
-- [Video Demo](https://www.youtube.com/embed/_8ePs8tF42Q)
-
 **Tech Stack:** Gemini API, React 19, Express.js, PostgreSQL, Drizzle ORM, TypeScript, Tailwind CSS
 
 ### Readme
@@ -773,9 +710,6 @@ A retro-styled web app that transforms photos of your friends into unique collec
 
 ## 19. Marison Energy Systems
 **Overview:** International business development platform specializing in US-Africa trade and investment in the energy sector. Provides context-sensitive and cost-effective solutions for powering Africa with North American expertise and technology.
-
-**Links:**
-- [Live Site](https://marisonenergy.com)
 
 **Tech Stack:** React, TypeScript, Business Development Platform, Energy Infrastructure
 
@@ -816,62 +750,18 @@ A professional business development platform dedicated to bridging North America
 ---
 
 ## 20. TIGGY
-**Overview:** AI-powered tech due diligence platform built for the Bain TIG Group—autonomously ingests data rooms to identify technical debt, evaluate engineering velocity, and output investment-committee-ready memos 10x faster.
-
-**Links:**
-- [Live Site](https://bain-tech-dd-ai-52558666644.us-west1.run.app)
-- [GitHub](https://github.com/CheickDiakite-yikes/bain-tig-analyst-case-study)
-- [Video Demo](https://www.youtube.com/embed/0LaKNRZFqWk)
+**Overview:** I built TIGGY, now OFF/ANGLE, to help investors review engineering documents, spot technical debt and prepare questions for technology due diligence.
 
 **Tech Stack:** Gemini 2.5 Flash, React 19, TypeScript, Firebase, Firestore, Google Cloud Run, Multi-Agent AI
 
 ### Readme
 # TIGGY
-## The New Age of Tech-Driven Consulting
+## Technology due diligence
 
-TIGGY is the ultimate weapon for Technology & Innovation Groups. Built for the Bain TIG Group, it distills decades of tech due diligence expertise into an autonomous AI agent that stops wasting days manually parsing architecture diagrams and AWS bills.
-
-### THE TIGGY ADVANTAGE
-- **10x Faster Diligence** — Complete tech DD in hours, not weeks
-- **Automated Risk Scoring** — AI flags technical debt, security gaps, and scalability bottlenecks
-- **Architecture Validation** — Evaluate engineering velocity and codebase quality at speed
-- **SOC 2 & ISO 27001 Sandbox** — Enterprise-grade security from day one
-
-### HOW IT WORKS
-
-**1. Secure Ingestion**
-Upload confidential data room files into an isolated, SOC 2 & ISO 27001 compliant environment. Data never trains public models.
-
-**2. AI Synthesis**
-Proprietary models instantly analyze financials, tech stacks, and market positioning to identify moats and red flags.
-
-**3. Actionable Memos**
-Generate investment-committee-ready memos with charts and citations, exportable to PDF and Word instantly.
-
-### DEAL ARCHETYPES
-- **Carve-outs** — Analyzes entanglement, shared services, and standalone costs
-- **Growth Equity** — Audits scalability, architecture bottlenecks, and engineering velocity
-- **LBOs** — Identifies technical debt, cost-reduction opportunities, and post-close integration risks
-
-### THE VAULT (Security)
-- SOC 2 & ISO 27001 certified infrastructure
-- Zero-data-retention: models never trained on client data
-- Isolated tenant environments — no cross-contamination
-
-### TECH STACK
-- **Frontend:** React 19, TypeScript, Tailwind CSS
-- **AI:** Google Gemini 2.5 Flash (multi-agent orchestration)
-- **Backend:** Firebase, Firestore, Google Cloud Run
-- **Auth:** Firebase Authentication with multi-tenancy
-- **Export:** PDF and Word document generation
-
----
+TIGGY reads materials such as architecture diagrams and cloud bills. It groups findings by risk so the deal team can decide what to investigate with engineering leaders. The video shows the original interface.
 
 ## 21. Sun-Powered Water Works
 **Overview:** Renewable energy and sustainable water infrastructure platform showcasing solar-powered solutions for global water access and management.
-
-**Links:**
-- [Live Site](https://sunpoweredwaterworks.org)
 
 **Tech Stack:** React, TypeScript, Renewable Energy, Water Infrastructure, Sustainability
 
@@ -913,10 +803,6 @@ A comprehensive platform dedicated to sustainable water infrastructure powered b
 
 ## 22. Sunset Blooms
 **Overview:** Elegant flower subscription platform for a Brattleboro, Vermont florist—hand-cultivated seasonal bouquets delivered weekly, biweekly, monthly, or quarterly with an editorial-style gallery and subscription management.
-
-**Links:**
-- [Live Site](https://sunsetblooms.replit.app)
-- [Video Demo](https://www.youtube.com/embed/vwiGAZpCTDQ)
 
 **Tech Stack:** React, TypeScript, Vite, Tailwind CSS, Subscription Platform
 

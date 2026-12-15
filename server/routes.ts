@@ -1,9 +1,11 @@
+import { sitemap } from "./pageMeta";
 import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import { z } from "zod";
 import sharp from "sharp";
 import { storage } from "./storage";
 import { getProjectDocDetailByTitle } from "./projectDocs";
+import { projectActions, projectLinks } from "@shared/projectLinks";
 import {
   insertProjectSchema,
   insertBlogPostSchema,
@@ -131,15 +133,20 @@ export async function registerRoutes(
   });
 
   // ---- ADMIN AUTH ----
+  app.get("/sitemap.xml", async (_req, res) => {
+    res.type("application/xml").send(await sitemap());
+  });
+
   app.get("/api/admin/session", (req, res) => {
     res.json({ authenticated: isAdmin(req) });
   });
 
   app.post("/api/admin/login", (req, res) => {
     const password = typeof req.body?.password === "string" ? req.body.password : "";
-    const expectedPassword = process.env.ADMIN_PASSWORD || "admin123";
+    // No default in production: an unset ADMIN_PASSWORD means nobody can log in.
+    const expectedPassword = process.env.ADMIN_PASSWORD || (process.env.NODE_ENV === "production" ? "" : "admin123");
 
-    if (!password || password !== expectedPassword) {
+    if (!password || !expectedPassword || password !== expectedPassword) {
       return res.status(401).json({ message: "Invalid credentials" });
     }
 
@@ -193,7 +200,7 @@ export async function registerRoutes(
   // ---- PROJECTS ----
   app.get("/api/projects", async (_req, res) => {
     const projects = await storage.getProjects();
-    res.json(projects);
+    res.json(projects.map(project => ({ ...project, ...projectLinks(project) })));
   });
 
   app.get("/api/projects/:id/details", async (req, res) => {
@@ -204,23 +211,16 @@ export async function registerRoutes(
     if (!project) return res.status(404).json({ message: "Project not found" });
 
     const detail = getProjectDocDetailByTitle(project.title);
-    const fallbackLinks = [
-      project.liveUrl ? { label: "Live Site", url: project.liveUrl } : null,
-      project.sourceUrl ? { label: "GitHub", url: project.sourceUrl } : null,
-    ].filter((item): item is { label: string; url: string } => item !== null);
-
     res.json({
       id: project.id,
       title: project.title,
       description: project.description,
       color: project.color,
       tags: project.tags,
-      liveUrl: project.liveUrl,
-      sourceUrl: project.sourceUrl,
+      ...projectLinks(project),
       overview: detail?.overview || project.description,
       techStack: detail?.techStack?.length ? detail.techStack : project.tags,
-      links: detail?.links?.length ? detail.links : fallbackLinks,
-      videoUrl: detail?.videoUrl || null,
+      links: projectActions(project),
       readme: detail?.readme || "",
     });
   });

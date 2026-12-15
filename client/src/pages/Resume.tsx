@@ -1,4 +1,6 @@
-import { Download } from "lucide-react";
+import { Link } from "wouter";
+import { SoulnestsFeature } from "./projects/SoulnestsFeature";
+import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 
 const skills = {
   "Languages & Platforms": [
@@ -36,79 +38,87 @@ const skills = {
 
 const experience = [
   {
-    title: "AI Researcher and Tester (Gemini API & AI Studio Early Access Program)",
-    company: "Google",
+    company: "Bain & Company",
+    title: "Expert Senior Associate Consultant · Tech Insights Group",
+    location: "Boston, MA",
+    date: "Jun 2026 – Present",
+    technical: true,
+    advisory: true,
+    points: [
+      "I assess a company’s AI plans, data architecture and engineering capabilities for private equity firms considering an investment.",
+      "I build prototypes to test how easily a competitor could use AI to recreate the company’s software.",
+      "I’ve also built two internal AI tools to help consultants share workflows and draft diligence reports from deal documents.",
+    ],
+  },
+  {
+    technical: true,
+    company: "Google Gemini Early Access",
+    title: "Trusted Tester",
     location: "Remote",
-    date: "Dec 2025 - Current",
-    points: ["shhhh (NDA)."],
-    transactions: [],
+    date: "Dec 2025 – Present",
+    points: ["I build tests to compare answer quality, speed and reliability across Gemini releases."],
   },
   {
-    title: "Founding Product & Lead AI Engineer (Techstars)",
+    technical: true,
     company: "DiDi Inc.",
+    title: "Founder & Lead AI Engineer · Techstars",
     location: "Boston, MA",
-    date: "May 2024 - Dec 2025",
+    date: "May 2024 – Dec 2025",
     points: [
-      "Founder of an AI-powered platform designed to augment and eventually automate the role of a financial analyst from end-to-end. DiDi is a TechStars portfolio company.",
+      "I built software that turned deal documents into investment memos, cutting the time to a first draft by 70–90%.",
+      "I interviewed more than 110 investors and analysts and turned pilots into paid design partnerships with 15 investment firms.",
     ],
-    transactions: [],
   },
   {
-    title: "Private Equity Associate",
     company: "Siguler Guff & Company",
+    title: "Private Equity Associate",
     location: "Boston, MA",
-    date: "Oct 2023 - Apr 2024",
+    date: "Oct 2023 – Apr 2024",
+    advisory: true,
     points: [
-      "Evaluated and sensitized 50+ business and financial models of LMM private companies for co-investment opportunities.",
-      "Pitched 12+ investment ideas for a $7.5B fund managed by 13 investment professionals.",
-      "Advised underlying companies and managers on strategic products and M&A expansion.",
-      "Led team's first internal AI product/workflow integration to improve process efficiency.",
+      "I led commercial and technology due diligence on co-investments, interviewed management teams and stress-tested more than 50 company models.",
+      "I pitched at least a dozen opportunities to the investment committee for a $7.5 billion fund and built a tool to draft investment summaries as new deals arrived.",
     ],
     transactions: [
-      "$UND fund of funds investment in fund's first software investment (Closed).",
-      "$UND majority investment in a supplier of windows, doors, and hardware for high-end custom homes (Closed).",
-      "$UND majority investment in a full-service elevator company (Closed).",
+      "$20 million investment in a building products company.",
+      "$15 million investment in an elevator services company.",
     ],
   },
   {
-    title: "Tech Investment Banking Analyst",
     company: "SVB Securities",
+    title: "Technology Investment Banking Analyst",
     location: "Boston, MA",
-    date: "Sep 2021 - Aug 2023",
+    date: "Sep 2021 – Aug 2023",
+    advisory: true,
     points: [
-      "Built comps/precedents/LBOs and authored CIMs, teasers, board decks; managed model Q&A, NDAs, and data room hygiene.",
-      "Supported 25+ sell-side mandate pitches by building market maps, buyer universes (150+ strategics and sponsors), and valuation packs.",
-      "Partnered with MDs to pressure-test positioning (ICP, win/loss drivers, NRR/GRR, margins) and anticipate diligence Q&A.",
+      "I worked with executives selling their companies, preparing board presentations and answering buyers’ questions about retention, growth and margins.",
+      "I supported more than 25 sell-side pitches.",
     ],
     transactions: [
-      "$8.0B infrastructure software transaction for a sponsor (Closed).",
-      "$600M facilities management software transaction for a sponsor (Closed).",
-      "$2.0B fintech transaction for a sponsor (Failed).",
+      "$8 billion infrastructure software transaction.",
+      "$600 million facilities management software transaction.",
     ],
   },
   {
-    title: "WM Analyst",
     company: "Morgan Stanley",
+    title: "Wealth Management Analyst",
     location: "Boston, MA",
-    date: "Jun 2020 - Sep 2021",
-    points: [
-      "Analyzed public securities and capital markets to deliver investment insights for clients and advisors.",
-      "Performed portfolio analysis to ensure advisor/client alignment and support reporting workflows.",
-    ],
-    transactions: [],
+    date: "Jun 2020 – Sep 2021",
+    advisory: true,
+    points: ["I analyzed public securities and reviewed client portfolios with financial advisors."],
   },
 ];
 
 const sideSections = {
   projects: [
     {
-      title: "Full-Stack AI Products",
-      date: "Nov 2024 - Current",
-      detail: "Code and ship hackathon-winning apps using Gemini, OpenAI, and TypeScript - cheickdiakite.com/portfolio.",
+      title: "Soulnests & Shelf2Skillet",
+      date: "Nov 2024 – Present",
+      detail: <>Soulnests reached over 11,000 people with guided journaling, voice conversations and meditation. <SoulnestsFeature brief /> Shelf2Skillet turns fridge photos into recipes and walks you through cooking them.</>,
     },
     {
       title: "Chasing Green (Stock Investing & Trading Book)",
-      date: "Dec 2020 - Feb 2021",
+      date: "Dec 2020 – Feb 2021",
       detail: "Authored and published a beginner learning guide on investing and trading as a self-directed senior project.",
     },
   ],
@@ -118,152 +128,110 @@ const sideSections = {
     "GPA: 3.8",
   ],
   awards: [
-    "Google DeepMind Hackathon Winner, Nano Banana (Gemini-2.5-Flash-Image) Hackathon (Oct 2025)",
-    "Series 7 & 79, Investment Banking Representatives and General Securities Representative Exam (Dec 2021)",
-    "Series 66, Uniform Combined State Law Exam (Aug 2021)",
+    "Won Google DeepMind’s 2025 Nano Banana Hackathon with Kumayiri, a tool for telling stories through comics.",
+    "Passed the FINRA Series 7 and 79 and NASAA Series 66 exams.",
   ],
   athletics: ["Bentley University Varsity Football Team (DII Running Back), Aug 2017 - May 2020"],
 };
 
+function Roles({ jobs }: { jobs: typeof experience }) {
+  return (
+    <div className="index-list">
+      {jobs.map(job => (
+        <details className="fold" key={job.company}>
+          <summary>
+            <span>
+              <span className="caption">{job.date}</span>
+              <strong>{job.company}</strong>
+              <span>{job.title}</span>
+            </span>
+            <ChevronDown size={21} strokeWidth={1.4} />
+          </summary>
+          <div className="record">
+            <p className="caption">{job.location}</p>
+            <ul>{job.points.map(text => <li key={text}>{text}</li>)}</ul>
+            {job.transactions && (
+              <>
+                <h3>Selected transactions</h3>
+                <ul>{job.transactions.map(t => <li key={t}>{t}</li>)}</ul>
+              </>
+            )}
+          </div>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+export function Technologist() {
+  return (
+    <>
+      <details className="fold">
+        <summary>Forward Deployed Engineering (FDE) <ChevronDown /></summary>
+        <div className="record">
+          <p>At DiDi, I worked directly with investment teams on a question I knew from my own time in private equity. How do you turn a roomful of deal documents into a memo an investment committee can use?</p>
+          <p>I interviewed over 110 investors and analysts, then built software that drafted those memos from deal documents. Fifteen investment firms became paid design partners. The time to a first draft fell by 70–90%.</p>
+          <Link href="/projects?category=finance" className="text-link">Explore the tools <ArrowRight /></Link>
+        </div>
+      </details>
+      <Roles jobs={experience.filter(job => job.technical)} />
+      <details className="fold">
+        <summary>Independent projects <ChevronDown /></summary>
+        <div className="record">
+          <ul>
+            <li>I built Soulnests so people can talk through what’s on their mind, keep a journal and meditate. <SoulnestsFeature /></li>
+            <li>I made Shelf2Skillet so you can take a photo of your fridge and talk through a recipe while your hands are busy.</li>
+            <li>I built Kumayiri to keep characters recognizable from one comic panel to the next. It won Google DeepMind’s Nano Banana Hackathon.</li>
+            <li>I built ZeeMe so you can switch between typing and talking without having to repeat yourself.</li>
+          </ul>
+        </div>
+      </details>
+      <div className="actions">
+        <Link href="/projects" className="text-link">All projects <ArrowRight /></Link>
+        <Link href="/resume" className="text-link">Full résumé <ArrowRight /></Link>
+        <Link href="/contact" className="text-link">Get in touch <ArrowRight /></Link>
+      </div>
+    </>
+  );
+}
+
+export function Investor() {
+  return (
+    <>
+      <Roles jobs={experience.filter(job => job.advisory)} />
+      <div className="actions">
+        <Link href="/projects?category=finance" className="text-link">Tools I built for investors <ArrowRight /></Link>
+        <Link href="/resume" className="text-link">Full résumé <ArrowRight /></Link>
+      </div>
+    </>
+  );
+}
+
 export default function Resume() {
   return (
-    <div className="max-w-5xl mx-auto bg-[hsl(var(--color-brand-cream))] p-8 md:p-12 shadow-brutal-lg border-2 border-black my-8 relative">
-      <div className="absolute inset-0 pointer-events-none opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-multiply" />
-
-      <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-6 mb-10 border-b-4 border-black pb-8">
-        <div>
-          <h1 className="font-serif text-4xl md:text-6xl mb-2">Cheick Diakite</h1>
-          <p className="font-mono text-xs tracking-[0.18em] uppercase opacity-80">AI Product & Engineering</p>
-          <p className="font-mono text-xs mt-4 opacity-70">Boston, MA</p>
-          <a href="mailto:contact@cheickdiakite.com" className="font-mono text-xs underline underline-offset-4 hover:opacity-70">
-            contact@cheickdiakite.com
-          </a>
+    <>
+      <Roles jobs={experience} />
+      <details className="fold">
+        <summary>Skills <ChevronDown /></summary>
+        {Object.entries(skills).map(([group, items]) =>
+          <div className="record" key={group}><h3>{group}</h3><p>{items.join(" · ")}</p></div>
+        )}
+      </details>
+      <details className="fold">
+        <summary>Education &amp; awards <ChevronDown /></summary>
+        <div className="record">
+          <p>{sideSections.education.join(" · ")}</p>
+          <ul>{[...sideSections.athletics, ...sideSections.awards].map(s => <li key={s}>{s}</li>)}</ul>
         </div>
-
-        <a
-          href="mailto:contact@cheickdiakite.com?subject=Resume%20Request"
-          className="inline-flex items-center gap-2 bg-black text-[hsl(var(--color-brand-cream))] px-4 py-2 font-mono text-xs hover:bg-[hsl(var(--color-brand-brown))] transition-colors w-fit"
-        >
-          <Download size={14} />
-          REQUEST PDF
-        </a>
+      </details>
+      <details className="fold">
+        <summary>Independent work <ChevronDown /></summary>
+        {sideSections.projects.map(p => <div key={p.title} className="record"><h3>{p.title}</h3><p>{p.date}</p><p>{p.detail}</p></div>)}
+      </details>
+      <div className="actions">
+        <a href="mailto:contact@cheickdiakite.com?subject=Resume%20Request" className="text-link">Request a PDF <ArrowUpRight /></a>
+        <Link href="/contact" className="text-link">Contact me <ArrowRight /></Link>
       </div>
-
-      <section className="mb-10">
-        <h2 className="font-serif text-2xl mb-3">About Summary</h2>
-        <p className="font-mono text-sm leading-relaxed opacity-90">
-          AI-native Google DeepMind Hackathon Winner combining $11B+ in IB/PE M&A transaction experience with hands-on AI engineering. Former Banker/Investor turned Techstars-backed Founder who has architected and built LLM-powered agents and workflows and evaluated 130+ private market deals. Proven ability to bridge technical feasibility and business viability, translating "boardroom strategy" into shipped code and 0→1 product execution. Looking to apply this "boardroom-to-code" fluency to drive strategy and innovation within a top-tier AI focused organization over the next several years.
-        </p>
-      </section>
-
-      <section className="mb-10">
-        <h2 className="font-serif text-2xl mb-6 flex items-center gap-4">
-          <span className="w-4 h-4 bg-black inline-block" /> Skill Matrix
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {Object.entries(skills).map(([group, items]) => (
-            <div key={group} className="border-2 border-black p-4">
-              <h3 className="font-mono text-xs uppercase tracking-[0.16em] mb-4">{group}</h3>
-              <div className="flex flex-wrap gap-2">
-                {items.map((item) => (
-                  <span key={item} className="border border-black px-2 py-1 font-mono text-[11px]">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mb-10">
-        <h2 className="font-serif text-2xl mb-6 flex items-center gap-4">
-          <span className="w-4 h-4 bg-black inline-block" /> Experience Log
-        </h2>
-        <div className="space-y-8 pl-8 border-l-2 border-black/10 ml-2">
-          {experience.map((item) => (
-            <div key={`${item.title}-${item.date}`} className="relative">
-              <div className="absolute -left-[37px] top-1 w-3 h-3 rounded-full bg-black border-2 border-white" />
-              <div className="flex flex-col md:flex-row md:justify-between md:items-baseline gap-1 mb-2">
-                <h3 className="font-bold text-lg font-mono leading-tight">{item.title}</h3>
-                <span className="font-mono text-xs opacity-50">{item.date}</span>
-              </div>
-              <p className="font-serif italic opacity-70 mb-3">
-                {item.company} · {item.location}
-              </p>
-              <ul className="space-y-2">
-                {item.points.map((point) => (
-                  <li key={point} className="font-mono text-sm leading-relaxed opacity-90">
-                    - {point}
-                  </li>
-                ))}
-              </ul>
-              {item.transactions.length > 0 && (
-                <div className="mt-4">
-                  <p className="font-mono text-xs uppercase tracking-[0.14em] mb-2 opacity-70">Selected Transactions</p>
-                  <ul className="space-y-1">
-                    {item.transactions.map((transaction) => (
-                      <li key={transaction} className="font-mono text-xs opacity-80">
-                        - {transaction}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <section>
-          <h2 className="font-serif text-2xl mb-4">Projects</h2>
-          <div className="space-y-4">
-            {sideSections.projects.map((project) => (
-              <div key={project.title} className="border-2 border-black p-4">
-                <h3 className="font-bold font-mono">{project.title}</h3>
-                <p className="font-mono text-xs opacity-60 mb-2">{project.date}</p>
-                <p className="font-mono text-sm opacity-90">{project.detail}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <div className="space-y-6">
-          <section>
-            <h2 className="font-serif text-2xl mb-3">Education</h2>
-            <div className="border-2 border-black p-4 space-y-1">
-              {sideSections.education.map((line) => (
-                <p key={line} className="font-mono text-sm">
-                  {line}
-                </p>
-              ))}
-            </div>
-          </section>
-
-          <section>
-            <h2 className="font-serif text-2xl mb-3">Awards</h2>
-            <div className="border-2 border-black p-4 space-y-2">
-              {sideSections.awards.map((award) => (
-                <p key={award} className="font-mono text-sm">
-                  {award}
-                </p>
-              ))}
-            </div>
-          </section>
-
-          <section>
-            <h2 className="font-serif text-2xl mb-3">Athletics</h2>
-            <div className="border-2 border-black p-4">
-              {sideSections.athletics.map((line) => (
-                <p key={line} className="font-mono text-sm">
-                  {line}
-                </p>
-              ))}
-            </div>
-          </section>
-        </div>
-      </div>
-    </div>
+    </>
   );
 }

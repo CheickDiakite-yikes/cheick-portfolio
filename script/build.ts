@@ -27,6 +27,7 @@ const allowlist = [
   "stripe",
   "uuid",
   "ws",
+  "wouter",
   "xlsx",
   "zod",
   "zod-validation-error",
@@ -49,6 +50,8 @@ async function buildAll() {
   await esbuild({
     entryPoints: ["server/index.ts"],
     platform: "node",
+    jsx: "automatic",
+    loader: { ".vert": "text", ".frag": "text", ".css": "empty" },
     bundle: true,
     format: "cjs",
     outfile: "dist/index.cjs",

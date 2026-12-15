@@ -1,51 +1,53 @@
+import { PageHead } from "@/components/PageHead";
+import { lazy, Suspense } from "react";
 import { Switch, Route } from "wouter";
-import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Layout } from "@/components/Layout";
-import NotFound from "@/pages/not-found";
-
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Projects from "@/pages/Projects";
-import ProjectDetail from "@/pages/ProjectDetail";
-import Resume from "@/pages/Resume";
-import Blog from "@/pages/Blog";
-import BlogPost from "@/pages/BlogPost";
+import Resume, { Investor, Technologist } from "@/pages/Resume";
+import Blog, { Research } from "@/pages/Blog";
 import Guestbook from "@/pages/Guestbook";
 import Contact from "@/pages/Contact";
-import Admin from "@/pages/Admin";
+import NotFound from "@/pages/not-found";
 
-function Router() {
-  return (
-    <Layout>
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/about" component={About} />
-        <Route path="/projects" component={Projects} />
-        <Route path="/projects/:id" component={ProjectDetail} />
-        <Route path="/resume" component={Resume} />
-        <Route path="/blog/:id" component={BlogPost} />
-        <Route path="/blog" component={Blog} />
-        <Route path="/guestbook" component={Guestbook} />
-        <Route path="/contact" component={Contact} />
-        <Route path="/admin" component={Admin} />
-        <Route component={NotFound} />
-      </Switch>
-    </Layout>
-  );
-}
+const Admin = lazy(() => import("@/pages/Admin"));
 
-function App() {
+export default function App({ client = queryClient }: { client?: typeof queryClient }) {
   return (
-    <QueryClientProvider client={queryClient}>
+    <QueryClientProvider client={client}>
+      <PageHead />
       <TooltipProvider>
         <Toaster />
-        <Router />
+        <Switch>
+          <Route path="/admin">
+            <div className="admin-page">
+              <Suspense fallback="Loading…"><Admin /></Suspense>
+            </div>
+          </Route>
+          <Route>
+            <Layout>
+              <Switch>
+                <Route path="/" component={Home} />
+                <Route path="/projects/:id?" component={Projects} />
+                <Route path="/blog/:id?" component={Blog} />
+                <Route path="/research" component={Research} />
+                <Route path="/technologist" component={Technologist} />
+                <Route path="/investor" component={Investor} />
+                <Route path="/about" component={About} />
+                <Route path="/resume" component={Resume} />
+                <Route path="/guestbook" component={Guestbook} />
+                <Route path="/contact" component={Contact} />
+                <Route component={NotFound} />
+              </Switch>
+            </Layout>
+          </Route>
+        </Switch>
       </TooltipProvider>
     </QueryClientProvider>
   );
 }
-
-export default App;

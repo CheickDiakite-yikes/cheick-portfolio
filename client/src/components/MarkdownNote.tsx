@@ -17,7 +17,7 @@ function renderInlineMarkdown(text: string): ReactNode[] {
     }
     if (token.startsWith("`") && token.endsWith("`")) {
       return (
-        <code key={index} className="px-1 py-0.5 bg-[hsl(var(--color-brand-yellow)/0.42)] border border-black/20 text-[0.9em]">
+        <code key={index}>
           {token.slice(1, -1)}
         </code>
       );
@@ -39,7 +39,7 @@ export function MarkdownNote({ content, className }: MarkdownNoteProps) {
   const flushBullets = () => {
     if (bulletItems.length === 0) return;
     blocks.push(
-      <ul key={`ul-${keyIndex++}`} className="list-disc pl-5 space-y-1 font-mono text-sm leading-relaxed opacity-90">
+      <ul key={`ul-${keyIndex++}`}>
         {bulletItems.map((item, itemIndex) => (
           <li key={`ul-item-${itemIndex}`}>{renderInlineMarkdown(item)}</li>
         ))}
@@ -51,7 +51,7 @@ export function MarkdownNote({ content, className }: MarkdownNoteProps) {
   const flushOrdered = () => {
     if (orderedItems.length === 0) return;
     blocks.push(
-      <ol key={`ol-${keyIndex++}`} className="list-decimal pl-5 space-y-1 font-mono text-sm leading-relaxed opacity-90">
+      <ol key={`ol-${keyIndex++}`}>
         {orderedItems.map((item, itemIndex) => (
           <li key={`ol-item-${itemIndex}`}>{renderInlineMarkdown(item)}</li>
         ))}
@@ -72,7 +72,7 @@ export function MarkdownNote({ content, className }: MarkdownNoteProps) {
     if (/^-{3,}$/.test(line)) {
       flushBullets();
       flushOrdered();
-      blocks.push(<hr key={`hr-${keyIndex++}`} className="my-4 border-black/20" />);
+      blocks.push(<hr key={`hr-${keyIndex++}`} />);
       continue;
     }
 
@@ -93,7 +93,7 @@ export function MarkdownNote({ content, className }: MarkdownNoteProps) {
 
     if (line.startsWith("### ")) {
       blocks.push(
-        <h3 key={`h3-${keyIndex++}`} className="font-serif text-2xl mt-6">
+        <h3 key={`h3-${keyIndex++}`}>
           {renderInlineMarkdown(line.slice(4))}
         </h3>,
       );
@@ -102,7 +102,7 @@ export function MarkdownNote({ content, className }: MarkdownNoteProps) {
 
     if (line.startsWith("## ")) {
       blocks.push(
-        <h2 key={`h2-${keyIndex++}`} className="font-serif text-3xl mt-8">
+        <h2 key={`h2-${keyIndex++}`}>
           {renderInlineMarkdown(line.slice(3))}
         </h2>,
       );
@@ -111,15 +111,15 @@ export function MarkdownNote({ content, className }: MarkdownNoteProps) {
 
     if (line.startsWith("# ")) {
       blocks.push(
-        <h1 key={`h1-${keyIndex++}`} className="font-serif text-4xl mt-8">
+        <h2 key={`heading-${keyIndex++}`}>
           {renderInlineMarkdown(line.slice(2))}
-        </h1>,
+        </h2>,
       );
       continue;
     }
 
     blocks.push(
-      <p key={`p-${keyIndex++}`} className="font-mono text-sm leading-relaxed opacity-90">
+      <p key={`p-${keyIndex++}`}>
         {renderInlineMarkdown(line)}
       </p>,
     );
@@ -128,6 +128,6 @@ export function MarkdownNote({ content, className }: MarkdownNoteProps) {
   flushBullets();
   flushOrdered();
 
-  return <div className={cn("space-y-3", className)}>{blocks}</div>;
+  return <div className={cn("tw-prose", className)}>{blocks}</div>;
 }
 

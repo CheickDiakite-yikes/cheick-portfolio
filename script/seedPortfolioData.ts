@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import pg from "pg";
+import { projectLinks } from "../shared/projectLinks";
 
 type SeedProject = {
   title: string;
@@ -107,10 +108,9 @@ function parseProjects(): SeedProject[] {
     const titleMatch = section.match(/^##\s+\d+\.\s+(.+)$/m);
     const overviewMatch = section.match(/\*\*Overview:\*\*\s*(.+)/);
     const techStackMatch = section.match(/\*\*Tech Stack:\*\*\s*(.+)/);
-    const liveLinkMatch = section.match(/- \[Live Site\]\(([^)]+)\)/i);
-    const githubMatch = section.match(/- \[GitHub\]\(([^)]+)\)/i);
 
     const title = titleMatch?.[1]?.trim() || `Project ${index + 1}`;
+    const { liveUrl, sourceUrl } = projectLinks({ title });
     const description = overviewMatch?.[1]?.trim() || "Project overview coming soon.";
     const tags =
       techStackMatch?.[1]
@@ -123,8 +123,8 @@ function parseProjects(): SeedProject[] {
       title,
       description,
       tags,
-      liveUrl: liveLinkMatch?.[1]?.trim() || null,
-      sourceUrl: githubMatch?.[1]?.trim() || null,
+      liveUrl,
+      sourceUrl,
       color: STICKY_COLORS[index % STICKY_COLORS.length],
       // Keep top-of-doc projects first when API sorts by created_at DESC.
       createdAt: new Date(Date.now() - index * 60_000),
