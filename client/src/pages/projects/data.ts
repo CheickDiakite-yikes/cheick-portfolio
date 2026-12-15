@@ -49,7 +49,7 @@ export const categories = [
   { id: "food", label: "Food", titles: [shelf2Skillet.title] },
   { id: "learning", label: "Learning", titles: ["LessonCraft", "EchoLingo", "TeaClass"] },
   { id: "wellness", label: "Wellness", titles: ["Soulnests", "ZeeMe"] },
-  { id: "finance", label: "Investing", titles: ["DiDi", "TIGGY", "Apex Capital AI"] },
+  { id: "finance", label: "Investing", titles: ["DiDi", "OFF/ANGLE", "Apex Capital AI"] },
   { id: "tools", label: "Tools", titles: ["Sparkie", "LucentHire", "Shorty", "AuroraTravel"] },
   { id: "clients", label: "Client sites", titles: ["Marison", "Sun-Powered", "Sunset Blooms"] },
   { id: "more", label: "Other", titles: [] },
@@ -65,7 +65,7 @@ const featured = [
   [embassy.title, "Consular services and an interactive atlas · Preview"],
   [bullRun.title, "A 3D chase through nine destinations"],
   ["Kumayiri", "Comic creation · Google DeepMind hackathon winner"],
-  ["TIGGY", "Technology due diligence · Now OFF/ANGLE"],
+  ["OFF/ANGLE", "AI for technology due diligence"],
   ["DiDi", "Private equity research · Techstars"],
   [humanNeedsIndex.title, "How AI could change access to housing, food and care"],
 ];

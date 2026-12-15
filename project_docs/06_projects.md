@@ -749,16 +749,16 @@ A professional business development platform dedicated to bridging North America
 
 ---
 
-## 20. TIGGY
-**Overview:** I built TIGGY, now OFF/ANGLE, to help investors review engineering documents, spot technical debt and prepare questions for technology due diligence.
+## 20. OFF/ANGLE
+**Overview:** I built OFF/ANGLE to help investors review engineering documents, spot technical debt and prepare questions for technology due diligence.
 
 **Tech Stack:** Gemini 2.5 Flash, React 19, TypeScript, Firebase, Firestore, Google Cloud Run, Multi-Agent AI
 
 ### Readme
-# TIGGY
+# OFF/ANGLE
 ## Technology due diligence
 
-TIGGY reads materials such as architecture diagrams and cloud bills. It groups findings by risk so the deal team can decide what to investigate with engineering leaders. The video shows the original interface.
+OFF/ANGLE reads materials such as architecture diagrams and cloud bills. It groups findings by risk so the deal team can decide what to investigate with engineering leaders.
 
 ## 21. Sun-Powered Water Works
 **Overview:** Renewable energy and sustainable water infrastructure platform showcasing solar-powered solutions for global water access and management.

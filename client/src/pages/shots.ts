@@ -21,7 +21,7 @@ const previews: [string, string][] = [
   ["DiDi", "didi"],
   ["Bull Run! World Tour", "bull-run"],
   ["Embassy of Mali", "embassy-mali"],
-  ["TIGGY", "off-angle"],
+  ["OFF/ANGLE", "off-angle"],
   ["Predi AI", "predi"],
   ["AuroraTravel", "auroratravel"],
   ["TeaClass", "teaclass"],
@@ -55,7 +55,7 @@ const galleries = new Map([
 export const shotsFor = (title: string) => {
   const gallery = galleries.get(title);
   if (gallery) return gallery;
-  if (title === "TIGGY") return [{
+  if (title === "OFF/ANGLE") return [{
     src: "/shots/off-angle.webp",
     label: "OFF/ANGLE",
     alt: "OFF/ANGLE landing page with light streaming through a concrete doorway",

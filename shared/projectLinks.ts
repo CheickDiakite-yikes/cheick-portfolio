@@ -34,7 +34,7 @@ const reviewed: Record<string, Destinations> = {
   },
   "ZeeMe (My AI Companion)": { repo: "my-ai-companion" },
   "Sparkie (Insparkie)": { repo: "sparkie" },
-  TIGGY: {
+  "OFF/ANGLE": {
     site: "https://bain-tech-dd-ai-52558666644.us-west1.run.app/",
     siteLabel: "Visit OFF/ANGLE",
     demo: "0LaKNRZFqWk",

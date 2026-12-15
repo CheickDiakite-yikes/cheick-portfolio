@@ -34,8 +34,9 @@ const REQUIRED_PROJECTS = [
     createdAt: "2026-02-19 03:38:34.323",
   },
   {
-    title: "TIGGY",
-    description: "I built TIGGY, now OFF/ANGLE, to help investors review engineering documents, spot technical debt and prepare questions for technology due diligence.",
+    title: "OFF/ANGLE",
+    previousTitle: "TIGGY",
+    description: "I built OFF/ANGLE to help investors review engineering documents, spot technical debt and prepare questions for technology due diligence.",
     tags: ["Gemini 2.5 Flash", "React 19", "TypeScript", "Firebase", "Firestore", "Google Cloud Run", "Multi-Agent AI"],
     color: "blue",
     createdAt: "2026-02-19 03:38:00.000",
@@ -174,7 +175,9 @@ export async function seedProjects() {
 
     for (const proj of REQUIRED_PROJECTS) {
       const { liveUrl, sourceUrl } = projectLinks(proj);
-      const existingProj = existingByTitle.get(proj.title);
+      // Rename in place so existing bookmarks and search results keep their project ID.
+      const existingProj = existingByTitle.get(proj.title) ??
+        (proj.previousTitle ? existingByTitle.get(proj.previousTitle) : undefined);
 
       if (!existingProj) {
         await pool.query(
@@ -185,8 +188,8 @@ export async function seedProjects() {
         inserted++;
       } else {
         await pool.query(
-          `UPDATE projects SET description = $1, tags = $2, color = $3, live_url = $4, source_url = $5, created_at = $6 WHERE id = $7`,
-          [proj.description, proj.tags, proj.color, liveUrl, sourceUrl, proj.createdAt, existingProj.id]
+          `UPDATE projects SET description = $1, tags = $2, color = $3, live_url = $4, source_url = $5, created_at = $6, title = $7 WHERE id = $8`,
+          [proj.description, proj.tags, proj.color, liveUrl, sourceUrl, proj.createdAt, proj.title, existingProj.id]
         );
         updated++;
       }

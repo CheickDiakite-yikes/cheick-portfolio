@@ -7,7 +7,7 @@ import { categories, categoryOf, feature, isFeatured, ordered } from "./projects
 import { thumbnailFor } from "./shots";
 import { ProjectDetail } from "./projects/ProjectDetail";
 
-const searchText = (value: string) => value.toLowerCase().replace(/!/g, "").replace(/shelf\s*2\s*skillets?/, "shelf2skillet").replace(/off[ /-]*angle/g, "offangle");
+const searchText = (value: string) => value.toLowerCase().replace(/!/g, "").replace(/shelf\s*2\s*skillets?/, "shelf2skillet").replace(/tiggy|off[ /-]*angle/g, "offangle");
 
 const useProjects = () => useQuery<Project[]>({ queryKey: ["/api/projects"] });
 

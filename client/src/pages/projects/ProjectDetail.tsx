@@ -10,7 +10,7 @@ import { categoryOf, type WorkProject } from "./data";
 
 const demoNotes: Record<string, string> = {
   DiDi: "This demo shows a tool we built for one team. DiDi’s flagship product isn’t shown.",
-  TIGGY: "TIGGY is now OFF/ANGLE. This demo shows the original TIGGY workspace.",
+  "OFF/ANGLE": "This demo shows an early version of OFF/ANGLE under its original name, TIGGY.",
 };
 
 type Details = {
