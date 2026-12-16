@@ -5,56 +5,22 @@ Reviewed destinations and demo IDs live in `shared/projectLinks.ts`.
 ## 1. Soulnests
 **Overview:** Soulnests is a meditation and journaling app I built with real-time voice conversations, guided reflection and personalized music. Google DeepMind featured it on its Gemini Audio page.
 
-**Tech Stack:** GPT-5.1, Gemini 2.5, Lyria, Gemini Live API, TypeScript, React 18, PostgreSQL, Drizzle ORM, Express.js, FFmpeg
+**Tech Stack:** Gemini Live API, Gemini Interactions API, Gemini 3.8 Flash, Gemini 3.1 Flash Lite Image, GPT Image 2.5 Flare, Lyria 3.5, React, Capacitor, TypeScript, PostgreSQL
 
 ### Readme
 # Soulnests
 ## Journaling, voice and meditation
 
-### CORE MODULES
+You can talk to Maya in real time, write a journal entry or turn a memory into a scrapbook illustration. The app uses GPT Image for scrapbook pages and the Gemini Interactions API for artwork such as meditation covers.
 
-**🖊️ AI Journaling**
-- Multi-emotion tracking with intensity levels
-- Voice journaling with automatic transcription
-- GPT-4o analysis for emotional patterns
-- AI Scrapbook transforms entries into artwork
-
-**🤖 Maya AI Companion**
-- Powered by GPT-5.1 with extended thinking
-- Real-time voice chat via Gemini Live API
-- Cross-module wellness coaching
-- DALL-E 3 & GPT Image 1 integration
-
-**🧘 Soul (Meditation)**
-- AI-generated custom meditations
-- Gemini TTS narration + Lyria AI-composed music
-- Production-grade job queue for reliability
-- Community sharing features
-
-**💪 Body (Fitness)**
-- GPT-4o Mini personalized workout plans
-- Creator marketplace with admin moderation
-- AI meal photo analysis (vision)
-- Nutrition & calorie tracking
-
-**🧠 Mind (Brain Training)**
-- 12 cognitive games with adaptive difficulty
-- Brain Forest gamification system
-- Performance analytics & daily challenges
-
-### PROJECT STATS
-- ~140,000 lines of TypeScript code
-- ~1,150 files across frontend/backend
-- 50+ PostgreSQL tables
-- 8 personality assessments with AI analysis
-- 16 supported languages for TTS
+For a personalized meditation, Gemini writes a script, text-to-speech turns it into narration and Lyria composes the music. I built the audio pipeline so each of those steps can run independently.
 
 ---
 
 ## 2. ZeeMe (My AI Companion)
-**Overview:** Multimodal AI companion application with unified text + live voice memory, image-aware chat, personalization, and themeable mobile-first UI.
+**Overview:** ZeeMe remembers the conversation as you switch between typing and talking. Share a photo, ask about it by voice or have ZeeMe build an illustrated presentation.
 
-**Tech Stack:** Gemini 3 Flash, Gemini 2.5 Flash Native Audio, React 19, TypeScript, Vite, Express.js, PostgreSQL, Drizzle ORM, Replit Object Storage
+**Tech Stack:** Gemini 3 Flash, Gemini 2.5 Flash Native Audio, Gemini 3 Pro Image, Gemini Live API, React 19, TypeScript, Express, PostgreSQL, Drizzle ORM
 
 ### Readme
 # ZeeMe
@@ -65,6 +31,7 @@ A production-oriented AI companion that combines text chat, low-latency live voi
 ### CORE CAPABILITIES
 - Unified text + voice conversation threads
 - Live voice interruption handling with Gemini native audio
+- Optional image generation for presentation slides with Gemini 3 Pro Image
 - Image-aware chat in text mode and camera-frame sharing in live sessions
 - Personalization settings for profile, response style, and voice selection
 - Session auth, quota controls, and usage analytics
@@ -78,9 +45,9 @@ A production-oriented AI companion that combines text chat, low-latency live voi
 ---
 
 ## 3. Sparkie (Insparkie)
-**Overview:** AI product planning workspace that turns raw startup ideas into structured outputs including market research, technical strategy, PRD, UI/UX direction, and implementation prompts.
+**Overview:** Sparkie turns an idea into a product brief, market research and concept images. You can ask follow-up questions and revise the plan in the same workspace.
 
-**Tech Stack:** Gemini 2.5 Flash, Gemini 3 Pro Image, React 19, TypeScript, Vite, Express.js, PostgreSQL, Replit Object Storage, Tailwind CSS
+**Tech Stack:** Gemini 3 Flash, Gemini 3 Pro Image, React 19, TypeScript, Vite, Express, PostgreSQL, Replit Object Storage
 
 ### Readme
 # Sparkie / Insparkie
@@ -103,9 +70,9 @@ An authenticated multi-user workspace for founders and operators to transform ro
 ---
 
 ## 4. LessonCraft
-**Overview:** AI-powered K-12 lesson planning platform for teachers—generates differentiated, standards-aligned lesson plans from single periods to full semesters with worksheets, presentation slides, vocabulary lists, and visual lesson calendars using Gemini AI and Imagen 3.0.
+**Overview:** Teachers can plan a single lesson or a semester, adapt worksheets to a class roster and generate illustrations for each slide.
 
-**Tech Stack:** Gemini 2.5 Flash, Imagen 3.0, Next.js 15, TypeScript, PostgreSQL, Drizzle ORM, NextAuth.js, Tailwind CSS
+**Tech Stack:** Gemini 3 Flash, Gemini 3 Pro Image, Next.js 15, TypeScript, PostgreSQL, Drizzle ORM, NextAuth.js, Tailwind CSS
 
 ### Readme
 # LessonCraft
@@ -136,7 +103,7 @@ A production-grade lesson planning web application for teachers, powered by Goog
 
 ### PRESENTATION SLIDES
 - AI-Generated Content with structured slide outlines
-- AI-Generated Images using Imagen 3.0 (16:9 aspect ratio, 1K resolution)
+- Gemini 3 Pro Image illustrates individual slides
 - Per-Slide Retry Logic and persistent Object Storage
 
 ### VISUAL LESSON CALENDAR
@@ -165,9 +132,9 @@ A production-grade lesson planning web application for teachers, powered by Goog
 ---
 
 ## 5. Simili (AI Life Simulator)
-**Overview:** Hyper-realistic AI life simulation game where players experience thousands of possible life paths shaped by environment, luck, and choice.
+**Overview:** Simili follows a character through a lifetime of choices. It turns key moments into illustrated scenes, narrated stories and short videos.
 
-**Tech Stack:** Gemini API, React 19, TypeScript, Vite, Express 5, PostgreSQL, Drizzle ORM, Replit Object Storage, Tailwind CSS
+**Tech Stack:** Gemini 3 Flash, Gemini 3 Pro Image, Veo 3.1 Fast, Gemini 2.5 Flash TTS, React 19, TypeScript, Express 5, PostgreSQL, Drizzle ORM
 
 ### Readme
 # Simili
@@ -190,9 +157,9 @@ A narrative + systems simulation game that generates believable, emotionally gro
 ---
 
 ## 6. Kumayiri
-**Overview:** AI-powered comic creation platform with character consistency, Story Bible system, and Veo3 video animations. Winner among 831 global submissions at Google DeepMind Hackathon.
+**Overview:** Kumayiri helps creators turn a story into comic panels, keep characters consistent across scenes and animate selected panels. It won a Google DeepMind hackathon.
 
-**Tech Stack:** Gemini 2.0 Flash, Veo3, Gemini Vision, TypeScript, React, Express.js, PostgreSQL, Drizzle ORM, GCS
+**Tech Stack:** Gemini 2.5 Pro, Gemini 2.5 Flash, Gemini 2.5 Flash Image, Veo 3, React, TypeScript, Express, PostgreSQL, Drizzle ORM
 
 ### Readme
 # Kumayiri
@@ -214,7 +181,7 @@ Create stunning comic books with AI-powered visual generation, intelligent chara
 - Parallel generation for multiple pages simultaneously
 - Prompt orchestration enriches prompts with Story Bible data
 
-**🎬 Animation Studio (Veo3)**
+**🎬 Animation Studio (Veo 3)**
 - Transform static panels into cinematic animated videos
 - Multi-panel scene composition with transitions
 - Motion presets and duration control (4-8 seconds)
@@ -236,7 +203,7 @@ Create stunning comic books with AI-powered visual generation, intelligent chara
 ## 7. DiDi
 **Overview:** At DiDi, my Techstars-backed company, I built AI software with private equity teams to turn deal documents into investment memos. It cut the time to a first draft by 70–90%.
 
-**Tech Stack:** Gemini 3 Pro, Multi-Agent Swarm, React 19, TypeScript, Recharts, SheetJS, @google/genai, Tailwind CSS
+**Tech Stack:** Gemini 3 Pro, Gemini 2.5 Flash, Gemini 3 Pro Image, React 19, TypeScript, Recharts, SheetJS
 
 ### Readme
 # DiDi
@@ -269,7 +236,7 @@ Start by typing: *"Find me 3 profitable healthcare services companies in Texas."
 
 **🎨 Sienna (Design Director)**
 - Generates high-fidelity investment decks
-- No generic stock photos—context-aware imagery
+- The example app uses Gemini 3 Pro Image for slide designs and falls back to Gemini 2.5 Flash Image.
 
 ### CORE WORKFLOWS
 1. **Autonomous Sourcing** - Mandate-driven search with revenue triangulation
@@ -285,9 +252,9 @@ Start by typing: *"Find me 3 profitable healthcare services companies in Texas."
 ---
 
 ## 8. EchoLingo
-**Overview:** AI-powered language learning platform for ELL students—empowers teachers with AI assignment generation, smart grading, and personalized parrot-guided feedback.
+**Overview:** EchoLingo helps teachers make illustrated assignments for English learners and give feedback on written and spoken answers.
 
-**Tech Stack:** GPT-4, DALL-E 3, React 18, TypeScript, PostgreSQL, Drizzle ORM, Express.js, Passport.js
+**Tech Stack:** GPT-4o, DALL·E 3, Whisper, React 18, TypeScript, PostgreSQL, Drizzle ORM, Express, Passport.js
 
 ### Readme
 # EchoLingo
@@ -310,19 +277,19 @@ A comprehensive educational platform designed specifically for English Language 
 ### AI CAPABILITIES
 - **Smart Generation:** Creates level-appropriate content (Beginner to Advanced)
 - **Natural Language Grading:** Evaluates nuanced expression, not just keyword matching
-- **Educational Image Gen:** DALL-E 3 creates context-aware learning visuals
+- **Educational Image Gen:** DALL·E 3 creates context-aware learning visuals
 
 ### TECH STACK
 - **Frontend:** React 18, TypeScript, Tailwind, framer-motion, Wouter
 - **Backend:** Express.js, Node.js, Drizzle ORM, PostgreSQL, Passport.js
-- **AI:** OpenAI GPT-4, DALL-E 3
+- **AI:** GPT-4o, DALL·E 3 and Whisper
 
 ---
 
 ## 9. Mosaic
-**Overview:** AI-powered photo editor built with React 19 and Gemini 2.5—features precise localized retouching, creative style filters, image mixing, smart cropping, and background removal using natural language.
+**Overview:** Mosaic lets you select part of a photo and describe the change you want. You can also combine images, remove backgrounds and try new styles.
 
-**Tech Stack:** Gemini 2.5 Flash, React 19, TypeScript, HTML5 Canvas, Tailwind CSS, @google/genai, react-image-crop
+**Tech Stack:** Gemini 2.5 Flash Image, React 19, TypeScript, HTML5 Canvas, Vite, react-image-crop
 
 ### Readme
 # Mosaic
@@ -360,7 +327,7 @@ Retouch, apply creative filters, mix images, and make professional adjustments u
 ---
 
 ## 10. AuroraTravel
-**Overview:** Intelligent travel orchestration platform that transforms dreams into actonable, time-sequenced itineraries. Features interactive Google Maps, Travel Buddy profiles, and 3D globe visualization.
+**Overview:** AuroraTravel turns a trip idea into a day-by-day itinerary and draws the stops and routes on Google Maps.
 
 **Tech Stack:** Gemini 2.5 Flash, Google Maps API, TypeScript, IndexedDB, cobe, HTML5/CSS3
 
@@ -401,9 +368,9 @@ Transforms open-ended travel dreams into actionable, visually immersive itinerar
 ---
 
 ## 11. TeaClass
-**Overview:** Intelligent lesson planning platform for K-12 ELL educators—generates standards-aligned unit plans, differentiated worksheets, presentations, and visual vocabulary with Gemini 2.5.
+**Overview:** TeaClass helps teachers adapt lessons for English learners at different proficiency levels and illustrate vocabulary with images.
 
-**Tech Stack:** Gemini 2.5 Flash, React 19, Express.js, PostgreSQL, Drizzle ORM, Passport.js, Tailwind CSS
+**Tech Stack:** Gemini 2.5 Flash, Imagen 4, React 19, TypeScript, Express, PostgreSQL, Drizzle ORM, Passport.js
 
 ### Readme
 # TeaClass
@@ -436,7 +403,7 @@ An intelligent platform designed specifically for English Language Learner (ELL)
 - **Frontend:** React 19.1, TypeScript, Tailwind CSS
 - **Backend:** Node.js 20, Express 5.1, Passport.js
 - **Database:** PostgreSQL (Neon) with Drizzle ORM
-- **AI:** Google Gemini 2.5 Flash, Gemini Image Gen
+- **AI:** Gemini 2.5 Flash for lessons and Imagen 4 for classroom illustrations
 
 ---
 
@@ -484,128 +451,54 @@ An intelligent hiring platform that leverages AI to automatically analyze resume
 ---
 
 ## 13. Narra
-**Overview:** Multimodal AI storytelling platform—weaves custom illustrated books with consistent characters, artwork, and audio narration using Gemini 3 Pro.
+**Overview:** Narra turns a story idea into a picture book. It keeps characters recognizable from page to page and can read the book aloud.
 
-**Tech Stack:** Gemini 3 Pro, Gemini TTS, React 19, IndexedDB, 3D Effects, TypeScript, Tailwind CSS
+**Tech Stack:** Gemini 3.8 Flash, Gemini 3.1 Flash Image, Gemini 3.1 Flash TTS, React 19, TypeScript, Firebase, Capacitor, IndexedDB
 
 ### Readme
 # Narra
-## The Magical AI Storyteller
+## From a story idea to a picture book
 
-A multimodal storytelling platform that weaves custom illustrated books page-by-page, orchestrating Gemini 3 Pro for text, image, and speech.
+Gemini 3.8 Flash plans the story and checks the artwork against the characters and scene. Gemini 3.1 Flash Image illustrates each page. When an illustration needs another pass, the app can send a correction for that page.
 
-### KEY FEATURES
-
-**🎨 Multimodal Generation**
-- **The Architect:** Gemini 3 Pro (Preview) plans plot, characters, and pacing
-- **The Illustrator:** Gemini 3 Pro Image renders text *directly* into artwork
-- **The Narrator:** Gemini 2.5 Flash TTS provides real-time character voices
-
-**🪄 Magical UX**
-- **3D Flipbook:** Tactile page-turning physics with cozy library aesthetics
-- **Adaptive Audience:** Writes for Toddlers (simple), Middle Grade (adventure), or Adults (complex)
-- **Character Consistency:** Ensures species/age/appearance match across pages
-
-**📚 Library System**
-- **Offline Reading:** Saves stories locally via IndexedDB
-- **Community Archives:** Share and discover stories
-- **Setup Wizard:** Define characters, genres, and art styles (Watercolor, Cyberpunk, Claymation)
-
-### TECH STACK
-- **AI:** Gemini 3 Pro (Text/Image), Gemini 2.5 Flash (TTS)
-- **Frontend:** React 19, TypeScript, Tailwind CSS
-- **3D/UI:** CSS 3D Transforms, Framer Motion
-- **Storage:** IndexedDB (Client-side persistence)
+Gemini 3.1 Flash TTS narrates the text. The app keeps track of which recording goes with each version of a page so edits don’t leave the old narration playing.
 
 ---
 
 ## 14. Predi AI
-**Overview:** AI-native marketing OS—autonomous CMO using Gemini 3 Pro and Veo 3.1 to generate on-brand strategy, copy, high-fidelity images, and cinematic video.
+**Overview:** Predi AI uses a brand’s product photos and creative brief to plan campaigns, write copy and generate images and video ads.
 
-**Tech Stack:** Gemini 3 Pro, Veo 3.1, Gemini Vision, React 19, TypeScript, Tailwind CSS, @google/genai
+**Tech Stack:** Gemini 3 Pro, Gemini 3 Pro Image, Veo 3.1, Next.js 15, React 19, TypeScript, PostgreSQL, Drizzle ORM
 
 ### Readme
 # Predi AI
-## AI-Native Marketing Operating System
+## From a brief to a campaign
 
-An autonomous CMO that fuses Liquid Glassmorphic Neo-Brutalism aesthetics with Google's most advanced multimodal models to generate high-fidelity campaigns.
+Gemini looks at the product, brand references and campaign goals. It drafts copy and suggests which assets to use in each post.
 
-### KEY CAPABILITIES
-
-**🧠 Context Engine**
-- **Logo Analysis:** Extracts colors/fonts/vibe via Gemini Vision
-- **Avatar Calibration:** Creates consistent spokespersons
-- **Document Digestion:** Grounds strategy in your pitch decks
-
-**🤖 Strategic Agent**
-- **Gemini 3 Pro Reasoning:** Deep "thinking" for complex strategy
-- **Trend Hijack:** Google Search Grounding for real-time trends
-- **Intelligent Routing:** Switches between Research & Creative modes
-
-**🎨 Generative Studio**
-- **Images:** Gemini 3 Pro Image for photorealistic visuals
-- **Video:** Veo 3.1 generates 720p cinematic clips (no text overlays)
-- **Carousels:** Auto-generates multi-slide narratives
-
-**💻 Workspace**
-- **Neo-Brutalism UI:** High-contrast, liquid animations
-- **Multi-Board:** Manage separate client campaigns
-- **Lightbox:** Full-screen review and export
-
-### TECH STACK
-- **AI:** Gemini 3 Pro, Veo 3.1, Gemini Vision
-- **Frontend:** React 19, TypeScript, Tailwind CSS
-- **SDK:** @google/genai (v1.34+)
-- **Video:** Veo 3.1 Fast Generate Preview
+Gemini 3 Pro Image generates the stills. A background job sends the selected references to Veo 3.1 to make video clips, so you can keep working while the clips render.
 
 ---
 
 ## 15. Apex Capital AI
-**Overview:** Sovereign Intelligence Terminal—AI-native Bloomberg alternative. Autonomous financial OS for reconstructing institutional-grade models, detecting forensic anomalies, and formulating investment theses.
+**Overview:** Apex Capital AI brings company research, valuation models and market news into one workspace. It can turn an analysis into illustrated presentation slides.
 
-**Tech Stack:** Gemini 3 Pro, Gemini 2.5 Flash, Multi-Agent AI, React 19, Tailwind CSS, Google Search Grounding
+**Tech Stack:** Gemini 3 Pro, Gemini 3 Flash, Gemini 2.5 Flash, Gemini 3 Pro Image, Gemini 2.5 Flash Image, Google Search grounding, React 19, TypeScript
 
 ### Readme
 # Apex Capital AI
-## Sovereign Intelligence Terminal
+## Investment research and presentations
 
-A world-class, AI-native alternative to the Bloomberg Terminal. An autonomous financial operating system designed to reconstruct institutional-grade financial models and formulate high-conviction investment theses.
+Gemini 3 Pro analyzes the company with Google Search grounding. Gemini 3 Flash handles the research chat, and Gemini 2.5 Flash helps retrieve news.
 
-### COGNITIVE ARCHITECTURE
-Operates via a coordinated swarm of specialized sub-agents:
-
-**🔭 SCOUT (Intelligence)**
-- Deep-web harvesting & EDGAR filing extraction
-- Supply chain mapping
-
-**📊 ANALYST (Reconstruction)**
-- Reconstructs granular 3-statement models
-- Revenue, COGS, EBITDA, Debt tranches, etc.
-
-**🕵️ ASSOCIATE (Forensics)**
-- Earnings "Lie Detector" (NLP analysis)
-- Hunts for Accruals vs. Cash Flow discrepancies
-
-**🧠 PM (The Edge)**
-- Synthesizes "Variant Perception"
-- Identifies where market consensus is wrong
-
-### ALPHA MODULES
-- **Vibecode Matrix:** Quantifies "Cultural Obsolescence" risk
-- **Whale Watch:** Institutional flow analysis
-- **Generative Valuation:** Interactive DCF & LBO simulators
-
-### PROJECT STATS
-- **Core:** Gemini 3 Pro (Reasoning) + Gemini 2.5 Flash (Vision)
-- **UI:** React 19 + Tailwind CSS (Sci-Fi Mission Control)
-- **Data:** Real-time Google Search Grounding
+The image generation tools serve two purposes. Gemini 2.5 Flash Image illustrates an investment idea. Gemini 3 Pro Image designs slides for a market presentation.
 
 ---
 
 ## 16. ADIOS
-**Overview:** Agentic Director's Intelligent Output Studio—automates the entire video commercial pipeline with AI Director scripts, visual continuity engines, and Veo 3.1 video generation.
+**Overview:** ADIOS turns a brief into a commercial. It drafts a script, generates reference frames and uses them to keep scenes consistent across video clips.
 
-**Tech Stack:** Gemini 2.5 Pro, Veo 3.1, Imagen 4.0, React 19, TypeScript, IndexedDB, Tailwind CSS
+**Tech Stack:** Gemini 3 Pro, Imagen 4, Gemini 2.5 Flash Image, Veo 3.1 Fast, React 19, TypeScript, IndexedDB
 
 ### Readme
 # ADIOS (Agentic Director's Intelligent Output Studio)
@@ -618,7 +511,7 @@ A world-class platform that automates the professional commercial pipeline—act
 **🎬 Agentic AI Director**
 - **Asset Intelligence:** Analyzes uploads (PDFs, Images) for brand voice
 - **Collaborative Chat:** Refines vision through natural conversation
-- **Production-Ready Scipting:** Generates industry-standard JSON scripts with camera/lighting cues
+- **Production-Ready Scripting:** Generates industry-standard JSON scripts with camera/lighting cues
 
 **👁️ Visual Continuity Engine**
 - **Style Reference Locking:** Anchors every scene to a consistent "cinematic DNA"
@@ -631,7 +524,7 @@ A world-class platform that automates the professional commercial pipeline—act
 - **Inspector Panel:** Fine-tune duration, trim, and volume
 
 ### TECH STACK
-- **Reasoning:** Gemini 2.5 Pro (Complex scripting)
+- **Reasoning:** Gemini 3 Pro for scripting and shot planning
 - **Video:** Veo 3.1 Fast Generate Preview
 - **Images:** Imagen 4.0 & Gemini 2.5 Flash Image
 - **Frontend:** React 19, TypeScript, Tailwind CSS
@@ -640,41 +533,22 @@ A world-class platform that automates the professional commercial pipeline—act
 ---
 
 ## 17. Shorty
-**Overview:** AI-powered short video studio—transforms simple topics into polished HD videos with script, visuals, subtitles, and music. Built for creators.
+**Overview:** Shorty turns a topic into a short video with a script, voiceover, stock footage and timed captions.
 
-**Tech Stack:** GPT-4o-mini, Azure TTS, Flask, React, PostgreSQL, MoviePy, Pexels API
+**Tech Stack:** Video editing, Speech synthesis, Subtitles, Stock footage
 
 ### Readme
-# Shorty BETA
-## AI-Powered Short Video Studio for Creators
+# Shorty
+## Short-form video
 
-Automated platform that transforms keywords into complete short-form videos with script, visuals, subtitles, and music—rendered in HD.
-
-### VIDEO GENERATION
-- **Script:** AI generates engaging narration (GPT-4o-mini)
-- **Visuals:** Auto-sources HD stock from Pexels/Pixabay
-- **Voice:** 100+ natural voices via Azure/Edget TTS
-- **Subtitles:** Synced captions with custom fonts/styles
-- **Formats:** Portrait (9:16) and Landscape (16:9)
-
-### KEY FEATURES
-- **Pipeline:** Topic -> Script -> Terms -> Audio -> Visuals -> Render
-- **Multi-language:** English, Chinese, and more
-- **User Accounts:** 3 free videos/month or unlimited with own keys
-- **Task Recovery:** Auto-handles stuck render jobs
-
-### TECH STACK
-- **Backend:** Flask (Python), Gunicorn, PostgreSQL
-- **Frontend:** React, Real-time progress updates
-- **AI:** GPT-4o-mini, Azure TTS, Edge TTS
-- **Media:** MoviePy, Pexels API, Pixabay API
+The script sets the timing for the voiceover and captions. Shorty matches stock clips to the narration and assembles them into a portrait or landscape video.
 
 ---
 
 ## 18. PokePals
-**Overview:** Identify your friends as collectible monster trading cards! AI analyzes photos to generate unique stats, types, moves, and rarities based on the environment.
+**Overview:** PokePals turns a photo into an illustrated trading card. The setting and details in the photo shape the character’s stats, moves and rarity.
 
-**Tech Stack:** Gemini API, React 19, Express.js, PostgreSQL, Drizzle ORM, TypeScript, Tailwind CSS
+**Tech Stack:** Gemini 2.5 Flash, Gemini 3 Pro Image, React 19, TypeScript, Express, PostgreSQL, Drizzle ORM
 
 ### Readme
 # PokePals
@@ -703,7 +577,7 @@ A retro-styled web app that transforms photos of your friends into unique collec
 ### TECH STACK
 - **Frontend:** React 19, TypeScript, Tailwind CSS
 - **Backend:** Express.js, Node.js, Drizzle ORM
-- **AI:** Google Gemini API (Vision + Text)
+- **AI:** Gemini 2.5 Flash analyzes the photo and Gemini 3 Pro Image illustrates the card
 - **Database:** PostgreSQL (Neon Serverless)
 
 ---
@@ -711,7 +585,7 @@ A retro-styled web app that transforms photos of your friends into unique collec
 ## 19. Marison Energy Systems
 **Overview:** International business development platform specializing in US-Africa trade and investment in the energy sector. Provides context-sensitive and cost-effective solutions for powering Africa with North American expertise and technology.
 
-**Tech Stack:** React, TypeScript, Business Development Platform, Energy Infrastructure
+**Tech Stack:** React 19, TypeScript, Vite, Tailwind CSS, cobe
 
 ### Readme
 # Marison Energy Systems
@@ -750,15 +624,19 @@ A professional business development platform dedicated to bridging North America
 ---
 
 ## 20. OFF/ANGLE
-**Overview:** I built OFF/ANGLE to help investors review engineering documents, spot technical debt and prepare questions for technology due diligence.
+**Overview:** I built OFF/ANGLE to help investors evaluate software businesses. Deal teams can question technical documents, trace risks back to the source and turn findings into illustrated slides.
 
-**Tech Stack:** Gemini 2.5 Flash, React 19, TypeScript, Firebase, Firestore, Google Cloud Run, Multi-Agent AI
+**Tech Stack:** Gemini Interactions API, Gemini 3.6 Flash, Gemini 3.1 Flash Image, Gemini Embedding 2, Gemini File Search, Deep Research, React 19, TypeScript, Express, Firestore, Google Cloud Run
 
 ### Readme
 # OFF/ANGLE
-## Technology due diligence
+## From a diligence question to a slide
 
-OFF/ANGLE reads materials such as architecture diagrams and cloud bills. It groups findings by risk so the deal team can decide what to investigate with engineering leaders.
+A deal team can ask where a software company’s infrastructure costs are growing, then follow up on the evidence in its engineering documents. I use the Gemini Interactions API with Gemini 3.6 Flash for the conversation and Gemini File Search to retrieve relevant passages.
+
+For image generation, OFF/ANGLE uses Gemini 3.1 Flash Image. The team can revise a single slide as new information comes in and keep the rest of the deck intact.
+
+---
 
 ## 21. Sun-Powered Water Works
 **Overview:** Renewable energy and sustainable water infrastructure platform showcasing solar-powered solutions for global water access and management.

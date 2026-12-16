@@ -65,6 +65,14 @@ function rebuildCache() {
   cacheMtime = stats.mtimeMs;
 }
 
+export function getProjectDocs(): readonly ProjectDocDetail[] {
+  rebuildCache();
+  if (!cachedDetails.length || cachedByTitle.size !== cachedDetails.length) {
+    throw new Error("Missing or duplicate project documentation");
+  }
+  return cachedDetails;
+}
+
 export function getProjectDocDetailByTitle(title: string): ProjectDocDetail | null {
   rebuildCache();
   return cachedByTitle.get(normalizeTitle(title)) || null;

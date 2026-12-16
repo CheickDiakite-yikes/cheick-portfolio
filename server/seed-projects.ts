@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { getProjectDocDetailByTitle } from "./projectDocs";
 import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
 import { projectLinks } from "@shared/projectLinks";
@@ -7,156 +7,112 @@ import { projects } from "@shared/schema";
 const REQUIRED_PROJECTS = [
   {
     title: "Soulnests",
-    description: "Soulnests is a meditation and journaling app I built with real-time voice conversations, guided reflection and personalized music. Google DeepMind featured it on its Gemini Audio page.",
-    tags: ["GPT-5.1", "Gemini 2.5", "Lyria", "Gemini Live API", "TypeScript", "React 18", "PostgreSQL", "Drizzle ORM"],
     color: "yellow",
     createdAt: "2026-02-19 03:40:36",
   },
   {
     title: "Predi AI",
-    description: "AI-native marketing OS—autonomous CMO using Gemini 3 Pro and Veo 3.1 to generate on-brand strategy, copy, high-fidelity images, and cinematic video.",
-    tags: ["Gemini 3 Pro", "Veo 3.1", "Gemini Vision", "React 19", "TypeScript", "Tailwind CSS", "@google/genai"],
     color: "blue",
     createdAt: "2026-02-19 03:40:35",
   },
   {
     title: "ZeeMe (My AI Companion)",
-    description: "Multimodal AI companion application with unified text + live voice memory, image-aware chat, personalization, and themeable mobile-first UI.",
-    tags: ["Gemini 3 Flash", "Gemini 2.5 Flash Native Audio", "React 19", "TypeScript", "Vite", "Express.js", "PostgreSQL", "Drizzle ORM"],
     color: "pink",
     createdAt: "2026-02-19 03:39:34.323",
   },
   {
     title: "Sparkie (Insparkie)",
-    description: "AI product planning workspace that turns raw startup ideas into structured outputs including market research, technical strategy, PRD, UI/UX direction, and implementation prompts.",
-    tags: ["Gemini 2.5 Flash", "Gemini 3 Pro Image", "React 19", "TypeScript", "Vite", "Express.js", "PostgreSQL", "Replit Object Storage"],
     color: "blue",
     createdAt: "2026-02-19 03:38:34.323",
   },
   {
     title: "OFF/ANGLE",
     previousTitle: "TIGGY",
-    description: "I built OFF/ANGLE to help investors review engineering documents, spot technical debt and prepare questions for technology due diligence.",
-    tags: ["Gemini 2.5 Flash", "React 19", "TypeScript", "Firebase", "Firestore", "Google Cloud Run", "Multi-Agent AI"],
     color: "blue",
     createdAt: "2026-02-19 03:38:00.000",
   },
   {
     title: "LessonCraft",
-    description: "AI-powered K-12 lesson planning platform for teachers—generates differentiated, standards-aligned lesson plans from single periods to full semesters with worksheets, presentation slides, vocabulary lists, and visual lesson calendars using Gemini AI and Imagen 3.0.",
-    tags: ["Gemini 2.5 Flash", "Imagen 3.0", "Next.js 15", "TypeScript", "PostgreSQL", "Drizzle ORM", "NextAuth.js", "Tailwind CSS"],
     color: "yellow",
     createdAt: "2026-02-19 03:37:54.323",
   },
   {
     title: "Simili (AI Life Simulator)",
-    description: "Hyper-realistic AI life simulation game where players experience thousands of possible life paths shaped by environment, luck, and choice.",
-    tags: ["Gemini API", "React 19", "TypeScript", "Vite", "Express 5", "PostgreSQL", "Drizzle ORM", "Replit Object Storage"],
     color: "green",
     createdAt: "2026-02-19 03:37:34.323",
   },
   {
     title: "Kumayiri",
-    description: "AI-powered comic creation platform with character consistency, Story Bible system, and Veo3 video animations. Winner among 831 global submissions at Google DeepMind Hackathon.",
-    tags: ["Gemini 2.0 Flash", "Veo3", "Gemini Vision", "TypeScript", "React", "Express.js", "PostgreSQL", "Drizzle ORM"],
     color: "yellow",
     createdAt: "2026-02-19 03:36:34.323",
   },
   {
     title: "DiDi",
-    description: "At DiDi, my Techstars-backed company, I built AI software with private equity teams to turn deal documents into investment memos. It cut the time to a first draft by 70–90%.",
-    tags: ["Gemini 3 Pro", "Multi-Agent Swarm", "React 19", "TypeScript", "Recharts", "SheetJS", "@google/genai", "Tailwind CSS"],
     color: "green",
     createdAt: "2026-02-19 03:35:34.323",
   },
   {
     title: "EchoLingo",
-    description: "AI-powered language learning platform for ELL students—empowers teachers with AI assignment generation, smart grading, and personalized parrot-guided feedback.",
-    tags: ["GPT-4", "DALL-E 3", "React 18", "TypeScript", "PostgreSQL", "Drizzle ORM", "Express.js", "Passport.js"],
     color: "yellow",
     createdAt: "2026-02-19 03:34:34.323",
   },
   {
     title: "Mosaic",
-    description: "AI-powered photo editor built with React 19 and Gemini 2.5—features precise localized retouching, creative style filters, image mixing, smart cropping, and background removal using natural language.",
-    tags: ["Gemini 2.5 Flash", "React 19", "TypeScript", "HTML5 Canvas", "Tailwind CSS", "@google/genai", "react-image-crop"],
     color: "pink",
     createdAt: "2026-02-19 03:33:34.323",
   },
   {
     title: "AuroraTravel",
-    description: "AI-powered travel planning platform that creates personalized multi-day itineraries with maps, weather, packing lists, and local insights using Gemini 2.5.",
-    tags: ["Gemini 2.5 Flash", "Google Maps API", "Google Search Grounding", "React 19", "TypeScript", "Express.js", "PostgreSQL", "Drizzle ORM"],
     color: "blue",
     createdAt: "2026-02-19 03:32:34.323",
   },
   {
     title: "TeaClass",
-    description: "Intelligent lesson planning platform for K-12 ELL educators—generates standards-aligned unit plans, differentiated worksheets, presentations, and visual vocabulary with Gemini 2.5.",
-    tags: ["Gemini 2.5 Flash", "React 19", "Express.js", "PostgreSQL", "Drizzle ORM", "Passport.js", "Tailwind CSS"],
     color: "green",
     createdAt: "2026-02-19 03:31:34.323",
   },
   {
     title: "LucentHire",
-    description: "AI-powered resume analysis platform using GPT-4o and LlamaParse—bulk upload 50+ resumes, intelligent job matching, candidate ranking, and detailed scoring insights.",
-    tags: ["GPT-4o", "LlamaParse", "React 18", "TypeScript", "PostgreSQL", "Drizzle ORM", "Express.js", "Multer"],
     color: "yellow",
     createdAt: "2026-02-19 03:30:34.323",
   },
   {
     title: "Narra",
-    description: "Multimodal AI storytelling platform—weaves custom illustrated books with consistent characters, artwork, and audio narration using Gemini 3 Pro.",
-    tags: ["Gemini 3 Pro", "Gemini TTS", "React 19", "IndexedDB", "3D Effects", "TypeScript", "Tailwind CSS"],
     color: "pink",
     createdAt: "2026-02-19 03:29:34.323",
   },
   {
     title: "Apex Capital AI",
-    description: "Terminal-style AI investment analyst that streams real-time market data, performs DCF/comparable analysis, and generates institutional-grade equity research using multi-agent AI.",
-    tags: ["Gemini 2.5 Pro", "Multi-Agent AI", "React 18", "TypeScript", "Tailwind CSS", "Recharts", "cobe"],
     color: "green",
     createdAt: "2026-02-19 03:27:34.323",
   },
   {
     title: "ADIOS",
-    description: "AI video generation pipeline that transforms text prompts into short-form social media videos with AI voiceover, stock footage, and automatic editing.",
-    tags: ["GPT-4o-mini", "Azure TTS", "MoviePy", "Pexels API", "Flask", "React", "HTML5/CSS3"],
     color: "blue",
     createdAt: "2026-02-19 03:26:34.323",
   },
   {
     title: "Shorty",
-    description: "AI-powered URL shortener with custom slugs, click analytics, QR code generation, and geographic tracking—built with Gemini for smart link suggestions.",
-    tags: ["Gemini 2.5 Flash", "React 19", "TypeScript", "Express.js", "PostgreSQL", "Drizzle ORM", "Tailwind CSS"],
     color: "pink",
     createdAt: "2026-02-19 03:25:34.323",
   },
   {
     title: "PokePals",
-    description: "Identify your friends as collectible monster trading cards! AI analyzes photos to generate unique stats, types, moves, and rarities based on the environment.",
-    tags: ["Gemini API", "React 19", "Express.js", "PostgreSQL", "Drizzle ORM", "TypeScript", "Tailwind CSS"],
     color: "yellow",
     createdAt: "2026-02-19 03:24:34.323",
   },
   {
     title: "Marison Energy Systems",
-    description: "International business development platform specializing in US-Africa trade and investment in the energy sector. Provides context-sensitive and cost-effective solutions for powering Africa with North American expertise and technology.",
-    tags: ["React", "TypeScript", "Business Development", "Energy Sector"],
     color: "orange",
     createdAt: "2026-02-19 03:20:00.000",
   },
   {
     title: "Sun-Powered Water Works",
-    description: "Renewable energy and sustainable water infrastructure platform showcasing solar-powered solutions for global water access and management.",
-    tags: ["React", "TypeScript", "Renewable Energy", "Water Infrastructure", "Sustainability"],
     color: "green",
     createdAt: "2026-02-19 03:15:00.000",
   },
   {
     title: "Sunset Blooms",
-    description: "Elegant flower subscription platform for a Brattleboro, Vermont florist—hand-cultivated seasonal bouquets delivered weekly, biweekly, monthly, or quarterly with an editorial-style gallery and subscription management.",
-    tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Subscription Platform"],
     color: "pink",
     createdAt: "2026-02-19 03:10:00.000",
   },
@@ -173,7 +129,16 @@ export async function seedProjects() {
     let inserted = 0;
     let updated = 0;
 
-    for (const proj of REQUIRED_PROJECTS) {
+    // Use the same copy and full stack as the detail pages and the import script.
+    const catalog = REQUIRED_PROJECTS.map(entry => {
+      const doc = getProjectDocDetailByTitle(entry.title);
+      if (!doc?.overview || !doc.techStack.length) {
+        throw new Error(`Missing portfolio details for ${entry.title}`);
+      }
+      return { ...entry, description: doc.overview, tags: doc.techStack };
+    });
+
+    for (const proj of catalog) {
       const { liveUrl, sourceUrl } = projectLinks(proj);
       // Rename in place so existing bookmarks and search results keep their project ID.
       const existingProj = existingByTitle.get(proj.title) ??

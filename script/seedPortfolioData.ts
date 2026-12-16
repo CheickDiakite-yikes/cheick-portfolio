@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import pg from "pg";
+import { getProjectDocs } from "../server/projectDocs";
 import { projectLinks } from "../shared/projectLinks";
 
 type SeedProject = {
@@ -31,7 +32,6 @@ type SeedGuestbookEntry = {
 
 const DOCS_ROOT = path.resolve(process.cwd(), "project_docs");
 const BLOGS_ROOT = path.join(DOCS_ROOT, "05_blogs");
-const PROJECTS_DOC = path.join(DOCS_ROOT, "06_projects.md");
 const GUESTBOOK_DOC = path.join(DOCS_ROOT, "04_guestbook.md");
 
 const STICKY_COLORS = ["yellow", "pink", "blue", "green", "white"];
@@ -101,24 +101,8 @@ function parseBlogs(): SeedBlogPost[] {
 }
 
 function parseProjects(): SeedProject[] {
-  const raw = fs.readFileSync(PROJECTS_DOC, "utf8");
-  const sections = raw.split(/\n(?=##\s+\d+\.\s+)/g).filter((section) => /^##\s+\d+\.\s+/.test(section.trim()));
-
-  return sections.map((section, index) => {
-    const titleMatch = section.match(/^##\s+\d+\.\s+(.+)$/m);
-    const overviewMatch = section.match(/\*\*Overview:\*\*\s*(.+)/);
-    const techStackMatch = section.match(/\*\*Tech Stack:\*\*\s*(.+)/);
-
-    const title = titleMatch?.[1]?.trim() || `Project ${index + 1}`;
+  return getProjectDocs().map(({ title, overview: description, techStack: tags }, index) => {
     const { liveUrl, sourceUrl } = projectLinks({ title });
-    const description = overviewMatch?.[1]?.trim() || "Project overview coming soon.";
-    const tags =
-      techStackMatch?.[1]
-        .split(",")
-        .map((tag) => tag.trim())
-        .filter(Boolean)
-        .slice(0, 8) || [];
-
     return {
       title,
       description,

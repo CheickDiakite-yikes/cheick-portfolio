@@ -31,26 +31,29 @@ const humanNeedsIndex = {
   id: "human-needs-index",
   title: "Human Needs Index",
   description: "As AI changes how people earn a living, what should everyone be able to count on? The Human Needs Index explores what essentials like housing, food and care cost, and whether people can actually get them where they live.",
-  tags: ["HNI", "AI and work", "Economics", "Public research"],
+  tags: ["HNI", "AI and work", "Economics", "Public research", "React", "TypeScript", "Vite", "KaTeX"],
 };
 
 const shelf2Skillet = {
   id: "shelf2skillet",
   title: "Shelf2Skillet",
   description: "Take a photo of your fridge or pantry and find recipes you can cook with what you have. Shelf2Skillet walks you through each step by voice, so you can ask about substitutions or check the next step while your hands are busy.",
-  tags: ["iOS", "SwiftUI", "Cooking", "Meal planning", "Voice assistant"],
+  tags: ["iOS", "SwiftUI", "OpenAI Responses API", "GPT-6 Luna", "Gemini 3.8 Flash Lite TTS", "Firebase", "Meal planning", "Voice assistant"],
+  notes: `I use the OpenAI Responses API to turn a pantry photo into a list of ingredients. The same model suggests meals and writes the steps for the recipe you choose.
+
+Gemini reads the directions aloud. I split each step into short phrases so the app can reuse audio when two recipes share an instruction.`,
 };
 
 export const categories = [
   { id: "games", label: "Games", titles: [bullRun.title] },
   { id: "civic", label: "Civic tech", titles: [embassy.title] },
-  { id: "creative", label: "Creative", titles: ["Kumayiri", "Mosaic", "Narra", "Predi AI", "ADIOS", "PokePals", "Simili"] },
+  { id: "creative", label: "Creative", titles: ["Kumayiri", "Mosaic", "Narra", "Predi AI", "ADIOS", "Shorty", "PokePals", "Simili"] },
   { id: "research", label: "Research", titles: [humanNeedsIndex.title] },
   { id: "food", label: "Food", titles: [shelf2Skillet.title] },
   { id: "learning", label: "Learning", titles: ["LessonCraft", "EchoLingo", "TeaClass"] },
   { id: "wellness", label: "Wellness", titles: ["Soulnests", "ZeeMe"] },
   { id: "finance", label: "Investing", titles: ["DiDi", "OFF/ANGLE", "Apex Capital AI"] },
-  { id: "tools", label: "Tools", titles: ["Sparkie", "LucentHire", "Shorty", "AuroraTravel"] },
+  { id: "tools", label: "Tools", titles: ["Sparkie", "LucentHire", "AuroraTravel"] },
   { id: "clients", label: "Client sites", titles: ["Marison", "Sun-Powered", "Sunset Blooms"] },
   { id: "more", label: "Other", titles: [] },
 ];

@@ -53,10 +53,12 @@ export default function Projects() {
   const search = searchText(query.trim());
   const suffix = filters.size ? `?${filters}` : "";
   const projects = ordered(data);
-  const matches = projects.filter(p =>
-    (!category || categoryOf(p).id === category) &&
-    searchText([p.title, p.description, ...p.tags, feature(p)].join(" ")).includes(search)
-  );
+  const matches = projects.filter(p => {
+    if (category && categoryOf(p).id !== category) return false;
+    const generatesImages = p.tags.some(tag => /\bimage\b|^Imagen |^DALL·E /i.test(tag));
+    return searchText([p.title, p.description, ...p.tags, feature(p),
+      generatesImages ? "image generation" : ""].join(" ")).includes(search);
+  });
   if (isError) return <LoadError item="the projects" retry={refetch} />;
   if (isLoading) return <p role="status" className="message">Loading projects…</p>;
   if (params?.id) {
