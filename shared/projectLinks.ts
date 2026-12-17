@@ -34,11 +34,8 @@ const reviewed: Record<string, Destinations> = {
   },
   "ZeeMe (My AI Companion)": { repo: "my-ai-companion" },
   "Sparkie (Insparkie)": { repo: "sparkie" },
-  "OFF/ANGLE": {
-    site: "https://bain-tech-dd-ai-52558666644.us-west1.run.app/",
-    siteLabel: "Visit OFF/ANGLE",
-    demo: "0LaKNRZFqWk",
-  },
+  // Demo only. Keep the application URL out of public pages and API responses.
+  "OFF/ANGLE": { demo: "0LaKNRZFqWk" },
   LessonCraft: { site: "https://lessies.replit.app/", repo: "AI-Lessons-k12" },
   "Simili (AI Life Simulator)": { repo: "ai-life-simulator" },
   DiDi: { repo: "AI-PE-Analyst", demo: "Ht1gH2q34j8" },
